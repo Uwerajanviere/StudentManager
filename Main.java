@@ -1,39 +1,59 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class Main {
     public static void main(String[] args) {
 
-        TaskManager manager = new TaskManager();
+        StudentManager manager = new StudentManager();
+        Map<Integer, String> students = new HashMap<>();
 
         try {
-            manager.addTask("Study Java");
-            manager.addTask("Write assignment");
-            manager.addTask("Prepare presentation");
 
-            manager.addTask("");
+            manager.addStudent(students, 1, "Alice");
+            manager.addStudent(students, 3, "Bob");
+            manager.addStudent(students, 2, "Charlie");
+
+
+            manager.addStudent(students, -1, "David");
 
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
-        } finally {
-            System.out.println("Task input process finished.\n");
         }
-
-        manager.sortTasks();
-
-        manager.searchTask("Study Java");
-        manager.searchTask("Go shopping");
-
-        manager.removeTask("Write assignment");
-        manager.removeTask("Sleep");
 
         try {
 
-            System.out.println("Longest task: " + manager.getLongestTask());
+            manager.addStudent(students, 4, "");
 
-            System.out.println("Task at index 1: " + manager.getTaskByIndex(1));
-
-            System.out.println(manager.getTaskByIndex(5));
-
-        } catch (IndexOutOfBoundsException | IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
+        }
+
+        try {
+
+            manager.addStudent(students, 5, null);
+
+        } catch (NullPointerException | IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        manager.searchStudent(students, 2);
+        manager.searchStudent(students, 10);
+
+        manager.removeStudent(students, 3);
+        manager.removeStudent(students, 10);
+
+        try {
+
+            manager.findStudentWithHighestId(students);
+            manager.findStudentWithLowestId(students);
+
+            Map<Integer, String> sorted = manager.sortStudents(students);
+            System.out.println("Sorted students: " + sorted);
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Student management process completed.");
         }
     }
 }
