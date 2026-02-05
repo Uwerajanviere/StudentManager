@@ -1,48 +1,39 @@
 public class Main {
     public static void main(String[] args) {
 
-        GradeManager manager = new GradeManager();
+        TaskManager manager = new TaskManager();
 
         try {
+            manager.addTask("Study Java");
+            manager.addTask("Write assignment");
+            manager.addTask("Prepare presentation");
 
-            manager.addGrade(80);
-            manager.addGrade(90);
-            manager.addGrade(70);
-
-
-            manager.addGrade(150);
+            manager.addTask("");
 
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         } finally {
-            System.out.println("Grade input process completed.");
+            System.out.println("Task input process finished.\n");
         }
 
+        manager.sortTasks();
 
-        manager.sortGrades();
-        System.out.println("Grades sorted.");
+        manager.searchTask("Study Java");
+        manager.searchTask("Go shopping");
 
-        manager.searchGrade(90);
-        manager.searchGrade(50);
+        manager.removeTask("Write assignment");
+        manager.removeTask("Sleep");
 
         try {
 
-            System.out.println("Average grade: " + manager.calculateAverage());
+            System.out.println("Longest task: " + manager.getLongestTask());
 
+            System.out.println("Task at index 1: " + manager.getTaskByIndex(1));
 
-            System.out.println("Highest grade: " + manager.getHighestGrade());
-            System.out.println("Lowest grade: " + manager.getLowestGrade());
+            System.out.println(manager.getTaskByIndex(5));
 
-        } catch (IllegalArgumentException e) {
+        } catch (IndexOutOfBoundsException | IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
-        }
-
-
-        try {
-            int[] test = {1, 2, 3};
-            System.out.println(test[5]); 
-        } catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("Array index error occurred.");
         }
     }
 }
